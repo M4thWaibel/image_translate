@@ -1,5 +1,7 @@
 # MenuTranslate
 
+> ⚠️ **Status: Em Desenvolvimento**
+
 MenuTranslate é uma aplicação simples que permite enviar uma imagem de cardápio, rótulo ou placa, extrair o texto usando OCR com Tesseract e traduzir o texto para outro idioma usando a API da OpenAI. [web:16][web:20]
 
 ---
@@ -15,18 +17,22 @@ MenuTranslate é uma aplicação simples que permite enviar uma imagem de cardá
 
 ## Estrutura do projeto
 
+```text
 /menu-translate
-    /backend
-        main.py
-        requirements.txt
-        /services
-            ocr_service.py
-            translation_service.py
-    /frontend
-        index.html
-        styles.css
-        app.js
-README.md
+  /backend
+    main.py
+    requirements.txt
+    /services
+      ocr_service.py
+      translation_service.py
+
+  /frontend
+    index.html
+    styles.css
+    app.js
+
+  README.md
+```
 
 ---
 
@@ -47,11 +53,25 @@ README.md
 2. Durante a instalação, marque a opção para adicionar o Tesseract ao `PATH`, se disponível.
 3. Após instalar, se o executável não estiver no `PATH`, ajuste o caminho no `backend/services/ocr_service.py` ao criar `OCRService`, por exemplo:
 
-```
+```python
 ocr_service = OCRService(
-tesseract_cmd=r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    tesseract_cmd=r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 )
 ```
+
+### Linux (Debian/Ubuntu)
+
+```bash
+sudo apt update
+sudo apt install tesseract-ocr tesseract-ocr-eng tesseract-ocr-por
+```
+
+### macOS (Homebrew)
+
+```bash
+brew install tesseract
+```
+
 ---
 
 ## Configuração da chave da OpenAI
@@ -60,31 +80,51 @@ tesseract_cmd=r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 2. Gere uma chave de API na área de configurações.
 3. No diretório `backend/`, crie um arquivo `.env` com o conteúdo:
 
+```env
 OPENAI_API_KEY=coloque_sua_chave_aqui
+```
+
 ---
 
 ## Instalando e rodando o backend
 
 1. Entre na pasta `backend`:
-``cd menu-translate/backend``
 
-2. Crie e ative um ambiente virtual (opcional, mas recomendado):
-``python -m venv .venv``
+```bash
+cd menu-translate/backend
+```
 
-Windows
+2. (Opcional) Crie e ative um ambiente virtual:
+
+```bash
+python -m venv .venv
+# Windows
 .venv\Scripts\activate
+# Linux/macOS
+source .venv/bin/activate
+```
 
 3. Instale as dependências:
 
-``pip install -r requirements.txt``
-
+```bash
+pip install -r requirements.txt
+```
 
 4. Certifique-se de que o Tesseract está instalado e acessível.
 
 5. Certifique-se de que a variável `OPENAI_API_KEY` está configurada (arquivo `.env` ou variável de ambiente).
 
 6. Inicie o servidor FastAPI com Uvicorn:
-``uvicorn main:app --host 0.0.0.0 --port 8000 --reload``
+
+```bash
+python -m uvicorn main:app --reload
+```
+
+ou (se o comando acima não funcionar):
+
+```bash
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
 
 7. A API estará disponível em: http://127.0.0.1:8000
 
@@ -103,10 +143,10 @@ O frontend é estático; basta servir os arquivos `index.html`, `styles.css` e `
 1. Abra o arquivo `menu-translate/frontend/index.html` com o navegador.
 2. Certifique-se de que o backend está rodando em `http://127.0.0.1:8000`.
 3. A tela permitirá:
-- Upload de uma imagem.
-- Escolha do idioma destino.
-- Opcionalmente, definição do idioma de origem.
-- Visualização do texto original (OCR) e traduzido.
+   - Upload de uma imagem.
+   - Escolha do idioma destino.
+   - Opcionalmente, definição do idioma de origem.
+   - Visualização do texto original (OCR) e traduzido.
 
 > Observação: Em alguns navegadores, abrir o HTML diretamente pode bloquear requisições `fetch` para `http://127.0.0.1:8000` por causa de CORS origin `file://`. Caso aconteça, use a opção 2.
 
@@ -114,7 +154,7 @@ O frontend é estático; basta servir os arquivos `index.html`, `styles.css` e `
 
 Na pasta `frontend/`, rode por exemplo:
 
-``` Python 3
+```bash
 python -m http.server 5500
 ```
 
@@ -171,12 +211,18 @@ O backend já está configurado para aceitar CORS desses endereços.
 
 Após criar a estrutura `menu-translate/` com todos os arquivos listados:
 
+### Linux / macOS
+
+```bash
+cd ..
+zip -r menu-translate.zip menu-translate
+```
+
 ### Windows (PowerShell)
 
-```
+```powershell
 cd ..
-Compress-Archive -Path .\menu-translate* -DestinationPath .\menu-translate.zip
+Compress-Archive -Path .\menu-translate\* -DestinationPath .\menu-translate.zip
 ```
 
 Isso criará um arquivo `menu-translate.zip` pronto para ser compartilhado ou armazenado em um repositório.
-
