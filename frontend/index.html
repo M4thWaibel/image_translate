@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MenuTranslate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <h1>MenuTranslate</h1>
+        <p>Traduza textos de cardápios, rótulos e placas a partir de imagens.</p>
+      </header>
+
+      <main class="app-main">
+        <section class="card">
+          <h2>Upload da imagem</h2>
+          <form id="translate-form">
+            <div class="form-group">
+              <label for="image-input">Selecione uma imagem:</label>
+              <input
+                type="file"
+                id="image-input"
+                name="file"
+                accept="image/*"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="target-language">Idioma destino:</label>
+              <select id="target-language" name="target_language" required>
+                <option value="en">Inglês (en)</option>
+                <option value="pt-BR">Português (pt-BR)</option>
+                <option value="es">Espanhol (es)</option>
+                <option value="fr">Francês (fr)</option>
+                <option value="de">Alemão (de)</option>
+                <option value="it">Italiano (it)</option>
+                <option value="ja">Japonês (ja)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="source-language">
+                Idioma origem (opcional, deixe em branco para detectar):
+              </label>
+              <input
+                type="text"
+                id="source-language"
+                name="source_language"
+                placeholder="ex.: pt, en, es"
+              />
+            </div>
+
+            <button type="submit" id="translate-button">Traduzir</button>
+          </form>
+
+          <div id="status-message" class="status-message"></div>
+        </section>
+
+        <section class="card output-card">
+          <h2>Resultado</h2>
+          <div class="output-columns">
+            <div class="output-block">
+              <h3>Texto original</h3>
+              <pre id="original-text" class="output-text"></pre>
+            </div>
+            <div class="output-block">
+              <h3>Texto traduzido</h3>
+              <pre id="translated-text" class="output-text"></pre>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>MenuTranslate • OCR com Tesseract + tradução com OpenAI.</p>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
